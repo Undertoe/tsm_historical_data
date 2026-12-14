@@ -1,0 +1,8 @@
+# Analysis tooling. Install after the database package:
+#   pip install -e database -r analysis/requirements.txt
+pandas
+polars
+pyarrow
+jupyterlab
+matplotlib
+nbstripout

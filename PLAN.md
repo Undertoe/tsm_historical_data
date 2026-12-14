@@ -201,9 +201,75 @@ artifact quota. Change detection will usually make it less.
 - Repeatedly undersized files may mean the pipeline (or TSM) is returning bad
   data while still passing validation. Worth an alert eventually; not built now.
 
+## Stage 2 — Local database (branch: `local-ingest`)
+
+Goal: a local store for market analysis and quant/predictive experiments in
+Jupyter, pandas, polars and similar tools.
+
+### Layout
+
+- `collector/` — the Stage 1 pipeline, unchanged apart from the move.
+- `database/` — installable `tsmdb` package (`pip install -e database`): config,
+  GitHub client, bundle verification, loader, `tsmdb update` CLI, `connect()`,
+  pytest tests (run in CI on pull requests).
+- `analysis/` — notebooks (outputs stripped on commit via nbstripout) and later
+  analysis code; imports `tsmdb`.
+- One root `.venv`; each folder declares its own requirements. The collector
+  stays stdlib-only.
+
+### Decisions
+
+- **Engine:** DuckDB (columnar; fast scans, window functions, zero-copy
+  pandas/polars/Arrow).
+- **Raw archive is the source of truth:** every bundle `.tar.xz` is kept forever
+  in `$TSM_DATA_DIR/bundles/`, with `<bundle>.meta.json` (the GitHub artifact
+  object). `tsm.duckdb` is derived and rebuildable (`update --rebuild`).
+- **Config:** `.env` at the repo root (not committed; `.env.example` with dummy
+  values is). Precedence: flag > real environment variable > `.env`.
+- **Auth:** a fine-grained PAT in `.env` only (Actions: read on this repo). No
+  fallback; a missing or rejected token is a clear error.
+- **Run:** manual, `tsmdb update`, or `/tsm-update` in Claude Code.
+
+### Sync: artifacts → archive
+
+- Page through the artifact list until the count equals `total_count`
+  (deduplicated by id); otherwise fail rather than miss one.
+- To download = live `tsm-forever-us-*` artifacts with no bundle file in the
+  archive. Expired artifacts are skipped quietly (lost data is lost). No
+  workflow-run gap checks: no data is no data.
+- A download is kept only if the zip holds exactly `<name>.tar.xz` and every
+  non-zero manifest entry is present with a matching sha256; it is written via a
+  temp file and renamed, so a bundle file only ever appears complete. A tar
+  member the manifest does not list is a warning only.
+
+### Sync: archive → database
+
+- Archived bundles not in the `bundles` table are loaded, each in one
+  transaction (hashes re-verified first). Failures roll back, are reported, and
+  are retried next run; the exit code is non-zero.
+- A scan is an upstream file identified by file + sha256 and is stored once;
+  repeats in later bundles are only linked (`bundle_files`).
+- Time axis is TSM's `updatedAt` (verified constant per file). Values are stored
+  raw; zeros stay zeros. Load rules (missing column → fail bundle; extra column
+  → warn, load the known ones; unknown file → warn, skip) never encode analysis
+  rules.
+- Same file and `updatedAt` but different contents: both kept with a warning;
+  views use the one first seen in the newest bundle.
+- `items` holds each item's latest non-empty name by scan time, so load order
+  does not matter.
+- `meta.schema_version`: on mismatch, update stops and asks for `--rebuild`.
+- Your own tables live in `analysis.duckdb`; `connect()` opens it writable and
+  attaches `tsm.duckdb` read-only, so rebuilds never touch your work.
+
+### Findings from the first full load (2026-12-14)
+
+- 49 bundles → 417 distinct scans, 3.04M price rows; ~1 minute end to end.
+- The region file is sometimes republished during the day with the **same
+  `updatedAt`** but different `marketValue` (~95% of items) and `soldPerDay`;
+  `historical`, `avgSalePrice` and `saleRate` were unchanged. 4 cases so far.
+- About 300 items per file have an empty name.
+
 ## Later (not yet designed)
 
-- Analysis tooling: ad-hoc scripts/notebooks plus a small CLI (pull, ingest,
-  query).
-- Data location: an external mount outside this repo; how the repo finds it is
-  undecided.
+- Feature layer (daily bars, returns, cross-realm alignment), built in
+  notebooks first.

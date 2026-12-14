@@ -3,3 +3,7 @@ __pycache__/
 _sandbox/
 out/
 prev/
+.env
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/

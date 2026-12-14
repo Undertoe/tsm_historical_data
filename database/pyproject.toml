@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsmdb"
+version = "0.1.0"
+description = "Local DuckDB database built from TSM Forever (US) snapshot bundles"
+requires-python = ">=3.12"
+dependencies = [
+    "duckdb>=1.1",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+tsmdb = "tsmdb.cli:main"
+
+[tool.setuptools]
+packages = ["tsmdb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
