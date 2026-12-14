@@ -56,7 +56,7 @@ gh run download --repo Undertoe/tsm_historical_data --pattern 'tsm-forever-us-*'
 Needs only Python 3.10+. Writes a bundle to `out/` without touching GitHub:
 
 ```sh
-python3 tsm_snapshot.py snapshot --out out
+python3 collector/tsm_snapshot.py snapshot --out out
 ```
 
 Add `--previous DIR` to compare against a previous manifest (a directory with
@@ -65,11 +65,11 @@ Add `--previous DIR` to compare against a previous manifest (a directory with
 ## Tests
 
 Functional tests use [AuTest](https://pypi.org/project/autest/) against a local
-HTTP server serving `tests/fixtures/site`. They run on every pull request.
+HTTP server serving `collector/tests/fixtures/site`. They run on every pull request.
 
 ```sh
-python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
-.venv/bin/autest -D tests --sandbox /tmp/autest-sandbox
+python3 -m venv .venv && .venv/bin/pip install -r collector/requirements-dev.txt
+.venv/bin/autest -D collector/tests --sandbox /tmp/autest-sandbox
 ```
 
 On macOS the first run may show a firewall prompt for Python; the test server

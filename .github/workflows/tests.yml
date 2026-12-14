@@ -17,6 +17,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r collector/requirements-dev.txt
       # Keep serial: parallel (-j) runs can report "Unknown" and exit 0.
-      - run: autest -D tests --sandbox "$RUNNER_TEMP/autest"
+      - run: autest -D collector/tests --sandbox "$RUNNER_TEMP/autest"

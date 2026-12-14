@@ -190,8 +190,8 @@ artifact quota. Change detection will usually make it less.
 
 ## Stage 1 — Pipeline (this branch: `setup-pipeline`)
 
-- `tsm_snapshot.py` — `snapshot` (also the local mode) and `fetch-previous`.
-- AuTest functional tests in `tests/` against a local HTTP server serving
+- `collector/tsm_snapshot.py` — `snapshot` (also the local mode) and `fetch-previous`.
+- AuTest functional tests in `collector/tests/` against a local HTTP server serving
   sample CSVs.
 - `.github/workflows/` — scheduled + merge snapshot run; PR test run.
 - `README.md` — what it collects, bundle and manifest layout, how to download.
