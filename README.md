@@ -100,18 +100,22 @@ $TSM_DATA_DIR/
 
 ### Tables and views (`tsm.duckdb`)
 
-- `realm_prices_v` — one row per item per realm scan: `updated_at`, `realm`,
-  `realm_type`, `faction`, `item_id`, `name`, `market_value`, `min_buyout`,
-  `recent`, `historical`.
-- `region_prices_v` — region-wide: `updated_at`, `item_id`, `name`,
+- `realm_prices_v` — one row per item per realm scan, timed by TSM's
+  `updated_at`: `updated_at`, `observed_at`, `realm`, `realm_type`, `faction`,
+  `item_id`, `name`, `market_value`, `min_buyout`, `recent`, `historical`.
+- `region_prices_v` — region-wide, timed by **`observed_at`** (first bundle
+  that carried the file): `observed_at`, `updated_at`, `item_id`, `name`,
   `market_value`, `historical`, `avg_sale_price`, `sale_rate`, `sold_per_day`.
+  TSM republishes the region file during the day without changing `updatedAt`,
+  so `updated_at` there only marks the daily batch.
+- `scans_v` — every scan with `first_bundle` and `observed_at`.
 - Underlying tables: `scans` (one row per distinct upstream file, keyed by
   file + sha256, timed by TSM's `updatedAt`), `realm_prices`, `region_prices`,
   `items` (latest non-empty name), `bundles`, `bundle_files` (which bundle
   carried which scan; NULL scan = missing upstream or skipped file).
 
 Prices are copper and stored exactly as published (`0` stays `0`). Timestamps
-are `TIMESTAMPTZ`; DuckDB shows them in your local zone.
+are `TIMESTAMPTZ`; `connect()` displays them in UTC.
 
 ### Analysis
 

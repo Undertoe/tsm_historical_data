@@ -39,4 +39,5 @@ def connect(
     db = str(paths.db).replace("'", "''")
     con.execute(f"ATTACH '{db}' AS tsm (READ_ONLY)")
     con.execute("SET search_path = 'analysis.main,tsm.main'")
+    con.execute("SET TimeZone = 'UTC'")  # display only; stored values are absolute
     return con

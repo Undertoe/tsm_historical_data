@@ -136,7 +136,8 @@ def _load_scan(
     same_time = con.execute(
         "SELECT count(*) FROM scans WHERE file = ? AND updated_at = ?", [filename, updated_at]
     ).fetchone()[0]
-    if same_time:
+    # Region republishes under the same updatedAt are routine (see schema.py).
+    if same_time and kind.source == "realm":
         warnings.append(
             f"{where}: same updatedAt ({updated_at.astimezone(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ}) "
             "as an earlier scan but different "

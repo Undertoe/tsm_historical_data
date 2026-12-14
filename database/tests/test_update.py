@@ -164,3 +164,11 @@ def test_listing_must_match_total_count(monkeypatch):
         github.list_artifacts("o/r", "t")
     pages[2] = {"total_count": 3, "artifacts": [{"id": 2}, {"id": 3}]}  # shifted page repeats id 2
     assert sorted(a["id"] for a in github.list_artifacts("o/r", "t")) == [1, 2, 3]
+
+
+def test_connect_displays_utc(data_dir, fake_github):
+    fake_github["add"](1, B1)
+    assert run(data_dir) == 0
+    con = tsmdb.connect(data_dir)
+    assert con.execute("SELECT current_setting('TimeZone')").fetchone() == ("UTC",)
+    con.close()

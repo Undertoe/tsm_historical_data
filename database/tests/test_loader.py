@@ -143,3 +143,28 @@ def test_bundle_meta_recorded(con):
     assert con.execute(
         "SELECT artifact_id, workflow_run_id, artifact_expires_at IS NOT NULL FROM bundles"
     ).fetchone() == (42, 7, True)
+
+
+def region_csv(rows, updated_at="2026-12-01T08:00:00Z"):
+    header = "itemId,name,marketValue,historical,avgSalePrice,saleRate,soldPerDay,updatedAt"
+    return ("\n".join([header] + [f"{r},{updated_at}" for r in rows]) + "\n").encode()
+
+
+def test_region_republish_same_time_keeps_both_timed_by_bundle(con):
+    load(con, B1, {"region_items.csv": region_csv(["1,X,100,90,80,0.5,2.0"])})
+    r = load(con, B2, {"region_items.csv": region_csv(["1,X,120,90,80,0.5,3.0"])})
+    assert not any("same updatedAt" in w for w in r.warnings)  # routine for region
+    rows = con.execute(
+        "SELECT strftime(observed_at AT TIME ZONE 'UTC', '%H'), market_value, sold_per_day "
+        "FROM region_prices_v ORDER BY observed_at"
+    ).fetchall()
+    assert rows == [("00", 100, 2.0), ("06", 120, 3.0)]
+
+
+def test_observed_at_is_first_bundle_even_if_loaded_out_of_order(con):
+    files = {"region_items.csv": region_csv(["1,X,100,90,80,0.5,2.0"])}
+    load(con, B2, files)
+    load(con, B1, files)  # older bundle, same file, loaded later
+    assert con.execute(
+        "SELECT strftime(observed_at AT TIME ZONE 'UTC', '%H') FROM region_prices_v"
+    ).fetchall() == [("00",)]

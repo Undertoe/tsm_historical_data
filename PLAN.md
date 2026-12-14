@@ -253,8 +253,14 @@ Jupyter, pandas, polars and similar tools.
   raw; zeros stay zeros. Load rules (missing column → fail bundle; extra column
   → warn, load the known ones; unknown file → warn, skip) never encode analysis
   rules.
-- Same file and `updatedAt` but different contents: both kept with a warning;
-  views use the one first seen in the newest bundle.
+- Realm files: same file and `updatedAt` but different contents → both kept
+  with a warning; `realm_prices_v` uses the one first seen in the newest bundle.
+- Region file: republishes under an unchanged `updatedAt` are routine (see
+  findings), so every region scan is kept without a warning and
+  `region_prices_v` is timed by `observed_at` — the bundle time of the first
+  bundle that carried the file (independent of load order). `updated_at` stays
+  as TSM's daily batch marker.
+- `connect()` displays timestamps in UTC.
 - `items` holds each item's latest non-empty name by scan time, so load order
   does not matter.
 - `meta.schema_version`: on mismatch, update stops and asks for `--rebuild`.
@@ -266,7 +272,8 @@ Jupyter, pandas, polars and similar tools.
 - 49 bundles → 417 distinct scans, 3.04M price rows; ~1 minute end to end.
 - The region file is sometimes republished during the day with the **same
   `updatedAt`** but different `marketValue` (~95% of items) and `soldPerDay`;
-  `historical`, `avgSalePrice` and `saleRate` were unchanged. 4 cases so far.
+  `historical`, `avgSalePrice` and `saleRate` were unchanged. 4 cases so far;
+  hence region rows are timed by `observed_at` (schema version 2).
 - About 300 items per file have an empty name.
 
 ## Later (not yet designed)

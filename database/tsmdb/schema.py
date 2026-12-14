@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import duckdb
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 DDL = """
 CREATE TABLE meta (
@@ -82,36 +82,45 @@ CREATE TABLE items (
     name_updated_at TIMESTAMPTZ NOT NULL
 );
 
--- Scans to use for analysis. If TSM ever republishes a file with the same
--- updatedAt but different contents, both are stored and the one first seen
--- in the newest bundle wins.
-CREATE VIEW current_scans AS
-SELECT s.*, f.first_bundle
+-- Every scan with the first bundle that carried it. observed_at is that
+-- bundle's time: when we first saw the file, as opposed to TSM's updatedAt.
+CREATE VIEW scans_v AS
+SELECT s.*, f.first_bundle, f.observed_at
 FROM scans s
 JOIN (
-    SELECT scan_id, min(bundle) AS first_bundle
-    FROM bundle_files WHERE scan_id IS NOT NULL GROUP BY scan_id
-) f USING (scan_id)
+    SELECT bf.scan_id, min(bf.bundle) AS first_bundle, min(b.bundle_time) AS observed_at
+    FROM bundle_files bf JOIN bundles b USING (bundle)
+    WHERE bf.scan_id IS NOT NULL GROUP BY bf.scan_id
+) f USING (scan_id);
+
+-- Realm scans to use for analysis, timed by updated_at. If TSM republishes a
+-- realm file with the same updatedAt but different contents, both are stored
+-- and the one first seen in the newest bundle wins.
+CREATE VIEW current_realm_scans AS
+SELECT * FROM scans_v WHERE source = 'realm'
 QUALIFY row_number() OVER (
-    PARTITION BY s.file, s.updated_at ORDER BY f.first_bundle DESC, s.scan_id DESC
+    PARTITION BY file, updated_at ORDER BY first_bundle DESC, scan_id DESC
 ) = 1;
 
 CREATE VIEW realm_prices_v AS
-SELECT s.updated_at, s.realm, s.realm_type, s.faction,
+SELECT s.updated_at, s.observed_at, s.realm, s.realm_type, s.faction,
        p.item_id, i.name,
        p.market_value, p.min_buyout, p.recent, p.historical,
        p.scan_id
 FROM realm_prices p
-JOIN current_scans s USING (scan_id)
+JOIN current_realm_scans s USING (scan_id)
 LEFT JOIN items i USING (item_id);
 
+-- TSM republishes the region file during the day without changing updatedAt
+-- (marketValue and soldPerDay move). So every region scan is kept, and its
+-- time axis is observed_at; updated_at marks TSM's daily batch.
 CREATE VIEW region_prices_v AS
-SELECT s.updated_at,
+SELECT s.observed_at, s.updated_at,
        p.item_id, i.name,
        p.market_value, p.historical, p.avg_sale_price, p.sale_rate, p.sold_per_day,
        p.scan_id
 FROM region_prices p
-JOIN current_scans s USING (scan_id)
+JOIN scans_v s USING (scan_id)
 LEFT JOIN items i USING (item_id);
 """
 
