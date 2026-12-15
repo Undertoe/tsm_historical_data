@@ -180,3 +180,24 @@ def test_connect_read_only_creates_missing_analysis_db(data_dir, fake_github):
     con = tsmdb.connect(data_dir, analysis_read_only=True)
     assert con.execute("SELECT count(*) FROM realm_prices_v").fetchone()[0] > 0
     con.close()
+
+
+def test_connect_twice_in_one_process(data_dir, fake_github):
+    # A notebook re-running its setup cell: DuckDB shares the instance per file.
+    fake_github["add"](1, B1)
+    assert run(data_dir) == 0
+    first = tsmdb.connect(data_dir, analysis_read_only=True)
+    second = tsmdb.connect(data_dir, analysis_read_only=True)
+    assert second.execute("SELECT count(*) FROM realm_prices_v").fetchone()[0] > 0
+    assert first.execute("SELECT current_setting('TimeZone')").fetchone() == ("UTC",)
+    first.close()
+    second.close()
+
+
+def test_connect_mode_switch_in_one_process_is_explained(data_dir, fake_github):
+    fake_github["add"](1, B1)
+    assert run(data_dir) == 0
+    first = tsmdb.connect(data_dir)
+    with pytest.raises(RuntimeError, match="Restart the kernel"):
+        tsmdb.connect(data_dir, analysis_read_only=True)
+    first.close()

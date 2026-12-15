@@ -10,6 +10,7 @@ Pricing data from TradeSkillMaster — https://tradeskillmaster.com.
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import duckdb
 
@@ -36,9 +37,23 @@ def connect(
         raise FileNotFoundError(f"{paths.db} does not exist yet; run `tsmdb update` first.")
     if not paths.analysis_db.exists():
         duckdb.connect(str(paths.analysis_db)).close()  # read-only needs the file
-    con = duckdb.connect(str(paths.analysis_db), read_only=analysis_read_only)
-    db = str(paths.db).replace("'", "''")
-    con.execute(f"ATTACH '{db}' AS tsm (READ_ONLY)")
+    try:
+        con = duckdb.connect(str(paths.analysis_db), read_only=analysis_read_only)
+    except duckdb.ConnectionException as exc:
+        raise RuntimeError(
+            "analysis.duckdb is already open in this process with a different "
+            f"analysis_read_only setting ({exc}). Restart the kernel, or use the same setting."
+        ) from exc
+    # DuckDB shares one instance per file within a process, so a second
+    # connect() (e.g. a notebook re-running its setup cell) already has tsm.
+    attached = con.execute(
+        "SELECT path FROM duckdb_databases() WHERE database_name = 'tsm'"
+    ).fetchone()
+    if attached is None:
+        db = str(paths.db).replace("'", "''")
+        con.execute(f"ATTACH '{db}' AS tsm (READ_ONLY)")
+    elif Path(attached[0]).resolve() != paths.db.resolve():
+        raise RuntimeError(f"A different database is already attached as 'tsm': {attached[0]}")
     con.execute("SET search_path = 'analysis.main,tsm.main'")
     con.execute("SET TimeZone = 'UTC'")  # display only; stored values are absolute
     return con
