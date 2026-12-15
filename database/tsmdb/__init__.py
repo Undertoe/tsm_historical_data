@@ -34,7 +34,8 @@ def connect(
     paths = config.paths(data_dir)
     if not paths.db.exists():
         raise FileNotFoundError(f"{paths.db} does not exist yet; run `tsmdb update` first.")
-    paths.data_dir.mkdir(parents=True, exist_ok=True)
+    if not paths.analysis_db.exists():
+        duckdb.connect(str(paths.analysis_db)).close()  # read-only needs the file
     con = duckdb.connect(str(paths.analysis_db), read_only=analysis_read_only)
     db = str(paths.db).replace("'", "''")
     con.execute(f"ATTACH '{db}' AS tsm (READ_ONLY)")

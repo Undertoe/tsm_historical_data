@@ -1,0 +1,159 @@
+item_id,name,profession,category,other_sources,notes
+250951,Caustic Smog Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+247240,Discolored Healing Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+250953,Dragonfire Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+12190,Dreamless Sleep Potion,alchemy,potion,false,
+6049,Fire Protection Potion,alchemy,potion,false,
+5634,Free Action Potion,alchemy,potion,false,
+250940,Frenzy Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+6050,Frost Protection Potion,alchemy,potion,false,
+5633,Great Rage Potion,alchemy,potion,false,
+13461,Greater Arcane Protection Potion,alchemy,potion,false,
+247241,Greater Discolored Healing Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+13457,Greater Fire Protection Potion,alchemy,potion,false,
+250941,Greater Frenzy Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+13456,Greater Frost Protection Potion,alchemy,potion,false,
+1710,Greater Healing Potion,alchemy,potion,false,
+6149,Greater Mana Potion,alchemy,potion,false,
+250947,Greater Mender's Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+13458,Greater Nature Protection Potion,alchemy,potion,false,
+13459,Greater Shadow Protection Potion,alchemy,potion,false,
+250935,Greater Spellblasting Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+13455,Greater Stoneshield Potion,alchemy,potion,false,
+929,Healing Potion,alchemy,potion,false,
+6051,Holy Protection Potion,alchemy,potion,false,
+9172,Invisibility Potion,alchemy,potion,false,
+247239,Lesser Discolored Healing Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+250939,Lesser Frenzy Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+858,Lesser Healing Potion,alchemy,potion,false,
+3823,Lesser Invisibility Potion,alchemy,potion,false,
+3385,Lesser Mana Potion,alchemy,potion,false,
+250945,Lesser Mender's Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+250933,Lesser Spellblasting Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+4623,Lesser Stoneshield Potion,alchemy,potion,false,
+3387,Limited Invulnerability Potion,alchemy,potion,false,
+9036,Magic Resistance Potion,alchemy,potion,false,
+241650,Major Discolored Healing Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+250943,Major Frenzy Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+13446,Major Healing Potion,alchemy,potion,false,
+13444,Major Mana Potion,alchemy,potion,false,
+250949,Major Mender's Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+18253,Major Rejuvenation Potion,alchemy,potion,false,
+250937,Major Spellblasting Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+3827,Mana Potion,alchemy,potion,false,
+250946,Mender's Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+13442,Mighty Rage Potion,alchemy,potion,false,
+4596,Minor Discolored Healing Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+250938,Minor Frenzy Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+118,Minor Healing Potion,alchemy,potion,false,
+3384,Minor Magic Resistance Potion,alchemy,potion,false,
+2455,Minor Mana Potion,alchemy,potion,false,
+250944,Minor Mender's Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+2456,Minor Rejuvenation Potion,alchemy,potion,false,
+250932,Minor Spellblasting Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+6052,Nature Protection Potion,alchemy,potion,false,
+250955,Potion of Beast Slaying,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+9224,Potion of Demon Slaying,alchemy,potion,false,
+250954,Potion of Elemental Purging,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+250327,Potion of Predatory Senses,alchemy,potion,false,Forever item; alchemy recipe seen in TSM data
+250950,Potion of Venomous Blood,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+5631,Rage Potion,alchemy,potion,false,
+6048,Shadow Protection Potion,alchemy,potion,false,
+250934,Spellblasting Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+247242,Superior Discolored Healing Potion,alchemy,potion,false,"UNVERIFIED: Forever item, included by name only"
+250942,Superior Frenzy Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+3928,Superior Healing Potion,alchemy,potion,false,
+13443,Superior Mana Potion,alchemy,potion,false,
+250948,Superior Mender's Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+250936,Superior Spellblasting Potion,alchemy,potion,false,Forever item; alchemy recipe seen for this family
+2459,Swiftness Potion,alchemy,potion,false,
+6372,Swim Speed Potion,alchemy,potion,false,
+9144,Wildvine Potion,alchemy,potion,false,
+9155,Arcane Elixir,alchemy,elixir,false,
+10592,Catseye Draught,alchemy,elixir,false,
+250332,Cleric's Elixir,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+9233,Draught of Detect Demon,alchemy,elixir,false,
+3828,Draught of Detect Lesser Invisibility,alchemy,elixir,false,
+9154,Draught of Detect Undead,alchemy,elixir,false,
+9197,Draught of Dream Vision,alchemy,elixir,false,
+18294,Draught of Greater Water Breathing,alchemy,elixir,false,
+5996,Draught of Water Breathing,alchemy,elixir,false,
+8827,Draught of Water Walking,alchemy,elixir,false,
+8949,Elixir of Agility,alchemy,elixir,false,
+13453,Elixir of Brute Force,alchemy,elixir,false,
+250328,Elixir of Cunning,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+8951,Elixir of Defense,alchemy,elixir,false,
+250350,Elixir of Ferocity,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+6373,Elixir of Fire Power,alchemy,elixir,false,
+250334,Elixir of Fortitude,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+6662,Elixir of Giant Growth,alchemy,elixir,false,
+9187,Elixir of Greater Agility,alchemy,elixir,false,
+13445,Elixir of Greater Defense,alchemy,elixir,false,
+250335,Elixir of Greater Fortitude,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+9179,Elixir of Greater Intellect,alchemy,elixir,false,
+250347,Elixir of Greater Spirit,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+9206,Elixir of Greater Strength,alchemy,elixir,false,
+21546,Elixir of Holy Power,alchemy,elixir,false,
+250354,Elixir of Intellect,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+3390,Elixir of Lesser Agility,alchemy,elixir,false,
+3389,Elixir of Lesser Defense,alchemy,elixir,false,
+3825,Elixir of Lesser Fortitude,alchemy,elixir,false,
+250353,Elixir of Lesser Intellect,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+250345,Elixir of Lesser Spirit,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+2457,Elixir of Minor Agility,alchemy,elixir,false,
+5997,Elixir of Minor Defense,alchemy,elixir,false,
+247755,Elixir of Minor Force,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+2458,Elixir of Minor Fortitude,alchemy,elixir,false,
+250344,Elixir of Minor Spirit,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+2454,Elixir of Minor Strength,alchemy,elixir,false,
+250343,Elixir of Nature Power,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+3391,Elixir of Ogre Strength,alchemy,elixir,false,
+250338,Elixir of Sages,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+9264,Elixir of Shadow Power,alchemy,elixir,false,
+250346,Elixir of Spirit,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+250349,Elixir of Strength,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+250336,Elixir of Wicked Regeneration,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+3383,Elixir of Wisdom,alchemy,elixir,false,
+250351,Elixir of the Grizzly,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+13452,Elixir of the Mongoose,alchemy,elixir,false,
+250337,Elixir of the Owl,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+250329,Elixir of the Phalanx,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+13447,Elixir of the Sages,alchemy,elixir,false,
+250348,Elixir of the Whale,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+9088,Gift of Arthas,alchemy,elixir,false,
+13454,Greater Arcane Elixir,alchemy,elixir,false,
+250333,Greater Cleric's Elixir,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+250341,Greater Mageblood Elixir,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+250342,Lesser Arcane Elixir,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+250331,Lesser Cleric's Elixir,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+250340,Lesser Mageblood Elixir,alchemy,elixir,false,Forever item; alchemy recipe seen for this family
+3388,Lesser Troll's Blood Elixir,alchemy,elixir,false,
+247754,Minor Arcane Elixir,alchemy,elixir,false,"UNVERIFIED: Forever item, included by name only"
+250330,Minor Cleric's Elixir,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+250339,Minor Mageblood Elixir,alchemy,elixir,false,Forever item; alchemy recipe seen in TSM data
+3382,Minor Troll's Blood Elixir,alchemy,elixir,false,
+3826,Troll's Blood Elixir,alchemy,elixir,false,
+13513,Flask of Chromatic Resistance,alchemy,flask,false,
+13511,Flask of Distilled Wisdom,alchemy,flask,false,
+274273,Flask of Natural Accuracy,alchemy,flask,false,"UNVERIFIED: Forever item, included by name only"
+274274,Flask of Natural Aggression,alchemy,flask,false,"UNVERIFIED: Forever item, included by name only"
+274275,Flask of Natural Precision,alchemy,flask,false,"UNVERIFIED: Forever item, included by name only"
+274276,Flask of Natural Swiftness,alchemy,flask,false,"UNVERIFIED: Forever item, included by name only"
+13506,Flask of Petrification,alchemy,flask,false,
+13512,Flask of Supreme Power,alchemy,flask,false,
+13510,Flask of the Titans,alchemy,flask,false,
+6370,Blackmouth Oil,alchemy,oil,false,
+3829,Frost Oil,alchemy,oil,false,
+8956,Oil of Immolation,alchemy,oil,false,
+1177,Oil of Olaf,alchemy,oil,false,"UNVERIFIED: may be a drop, not crafted"
+12360,Arcanite Bar,alchemy,transmute,false,Arcanite Bar: transmute only
+7082,Essence of Air,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+7076,Essence of Earth,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+7078,Essence of Fire,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+12808,Essence of Undeath,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+7080,Essence of Water,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+3577,Gold Bar,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+251290,Legionite Bar,alchemy,transmute,false,Forever item; Recipe: Transmute Legionite seen in TSM data
+12803,Living Essence,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+6037,Truesilver Bar,alchemy,transmute,true,"transmute product, also mined/smelted/dropped"
+9061,Goblin Rocket Fuel,alchemy,other,true,also made by engineering

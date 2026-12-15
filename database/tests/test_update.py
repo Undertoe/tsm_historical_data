@@ -172,3 +172,11 @@ def test_connect_displays_utc(data_dir, fake_github):
     con = tsmdb.connect(data_dir)
     assert con.execute("SELECT current_setting('TimeZone')").fetchone() == ("UTC",)
     con.close()
+
+
+def test_connect_read_only_creates_missing_analysis_db(data_dir, fake_github):
+    fake_github["add"](1, B1)
+    assert run(data_dir) == 0
+    con = tsmdb.connect(data_dir, analysis_read_only=True)
+    assert con.execute("SELECT count(*) FROM realm_prices_v").fetchone()[0] > 0
+    con.close()
