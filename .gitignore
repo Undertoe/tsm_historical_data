@@ -7,3 +7,4 @@ prev/
 *.egg-info/
 .pytest_cache/
 .ipynb_checkpoints/
+tmp_data/

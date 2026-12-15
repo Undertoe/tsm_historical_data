@@ -14,6 +14,7 @@ Items a profession produces. One row per item and profession.
 | `profession` | Crafting profession, e.g. `alchemy` |
 | `category` | Profession-specific grouping; alchemy: `potion`, `elixir`, `flask`, `oil`, `transmute`, `other` |
 | `other_sources` | `true` if the item mostly comes from elsewhere (mined, dropped, another profession), so its price is not set by this profession. Analyses exclude these by default. |
+| `required_level` | Character level needed to use the item, from the WoW Forever item database. Blank = not recorded: so far filled only for potions and elixirs at level 30 and above (the saved list pages run from the highest level down to ~30), so a blank potion/elixir is below that or not on the site. |
 | `notes` | Why an item is listed when it is not plain Classic knowledge. `UNVERIFIED:` marks rows to confirm in game. |
 
 Built from Classic profession knowledge plus the recipe items in the TSM data
