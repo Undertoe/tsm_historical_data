@@ -15,7 +15,7 @@ private; TSM's terms forbid republishing the data in bulk.
 | `collector/` | Snapshot pipeline run by GitHub Actions (`tsm_snapshot.py`, stdlib only) and its AuTest tests |
 | `database/` | `tsmdb` package: pulls bundle artifacts into a local archive and DuckDB database; `connect()` for analysis |
 | `analysis/` | Analysis projects, one folder each under `analysis/projects/` (notebook + README with the question and its rules) |
-| `reference/` | Hand-maintained game data the TSM files lack, e.g. which items a profession crafts |
+| `reference/` | Hand-maintained game data the TSM files lack: `items.json` (what each item is, who makes or uses it, levels, recipes) |
 
 ## What a run does
 
