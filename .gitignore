@@ -8,3 +8,6 @@ prev/
 .pytest_cache/
 .ipynb_checkpoints/
 tmp_data/
+# analysis projects are private; only the requirements are shared
+analysis/*
+!analysis/requirements.txt
